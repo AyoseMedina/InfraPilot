@@ -1,0 +1,4 @@
+# Minimal dependency set for a monitored machine.
+# The agent talks to the API using the standard library only, and shares the
+# automation whitelist with the server through api/services/task_catalog.py.
+psutil==6.1.1
