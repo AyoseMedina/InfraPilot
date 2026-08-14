@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>InfraPilot — Estado de la infraestructura</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='14' font-size='14'>🛰️</text></svg>" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">🛰️</span>
+      <div>
+        <h1>InfraPilot</h1>
+        <p class="tagline" data-i18n="app.tagline"></p>
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="session" id="session" hidden>
+        <span id="session-user"></span>
+        <button id="refresh-button" type="button" class="ghost" data-i18n="action.refresh"></button>
+        <button id="logout-button" type="button" class="ghost" data-i18n="action.signOut"></button>
+      </div>
+      <div class="language" role="group" data-i18n-title="app.language">
+        <button type="button" class="lang" data-language="es">ES</button>
+        <button type="button" class="lang" data-language="en">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="login-view" class="card login">
+      <h2 data-i18n="login.title"></h2>
+      <form id="login-form">
+        <label for="username" data-i18n="login.username"></label>
+        <input id="username" name="username" autocomplete="username" required />
+        <label for="password" data-i18n="login.password"></label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required />
+        <button type="submit" data-i18n="action.signIn"></button>
+      </form>
+      <p class="error" id="login-error" role="alert" hidden></p>
+    </section>
+
+    <section id="dashboard-view" hidden>
+      <div class="counters" id="counters"></div>
+
+      <h2 class="section-title" data-i18n="section.infrastructure"></h2>
+      <div class="servers" id="servers"></div>
+
+      <h2 class="section-title" data-i18n="section.alerts"></h2>
+      <div class="card">
+        <table class="alerts">
+          <thead>
+            <tr>
+              <th data-i18n="table.severity"></th>
+              <th data-i18n="table.server"></th>
+              <th data-i18n="table.type"></th>
+              <th data-i18n="table.message"></th>
+              <th data-i18n="table.since"></th>
+            </tr>
+          </thead>
+          <tbody id="alerts"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span id="status-line" data-i18n="footer.ready"></span>
+    <a href="/docs" data-i18n="footer.apiDocs"></a>
+  </footer>
+
+  <script src="/static/i18n.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>

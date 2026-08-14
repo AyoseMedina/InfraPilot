@@ -1,0 +1,63 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "infrapilot"
+version = "0.5.0"
+description = "Open-source infrastructure monitoring and IT automation platform"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Ayose Medina" }]
+dependencies = [
+    "fastapi>=0.110",
+    "uvicorn[standard]>=0.27",
+    "pydantic>=2.6",
+    "email-validator>=2.0",
+    "SQLAlchemy>=2.0",
+    "PyJWT>=2.8",
+    "bcrypt>=4.1",
+    "psutil>=5.9",
+]
+
+[project.optional-dependencies]
+postgres = ["psycopg[binary]>=3.1"]
+dev = ["pytest>=8.0", "pytest-cov>=4.1", "httpx>=0.27", "ruff>=0.4"]
+
+[project.scripts]
+infrapilot-agent = "agent.agent:main"
+
+[tool.setuptools.packages.find]
+include = ["api*", "agent*"]
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q --strict-markers"
+filterwarnings = ["error::DeprecationWarning:api.*", "error::DeprecationWarning:agent.*"]
+
+[tool.coverage.run]
+source = ["api", "agent"]
+omit = ["*/__init__.py", "*/tests/*"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "C4"]
+# B008: FastAPI dependencies are function calls in defaults by design.
+# UP042: `str, Enum` (not StrEnum) keeps JSON and SQL round-trips explicit.
+ignore = ["B008", "E501", "UP042"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["B011"]
+# SQLAlchemy resolves relationship annotations from its own class registry, so
+# the forward references in the models must stay quoted.
+"api/models/*.py" = ["UP037"]
